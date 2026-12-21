@@ -10,3 +10,10 @@ test("GET / returns Hello World!", async () => {
   assert.equal(response.statusCode, 200);
   assert.equal(response.text, "Hello World!");
 });
+
+test("GET / returns OK", async () => {
+  const response = await request(app).get("/health");
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.text, "OK");
+});
